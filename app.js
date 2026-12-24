@@ -25,7 +25,7 @@ const A=sample(g=>{g.scale(1.5,1.5);g.fillStyle='rgb(255,0,0)';g.fill(new Path2D
 const F='800 104px "Big Shoulders Display",Impact,sans-serif';let z0=0,z1=0;
 const B=sample(g=>{g.font=F;const w=t=>g.measureText(t).width,k=Math.min(1,290/w('AZEEM')),l=150-w('AZEEM')*k/2;z0=(l+w('A')*k)/300-.5;z1=(l+w('AZ')*k)/300-.5;g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgb(255,0,0)';g.fillText('AZEEM',150,150,290)},n);
 const Z=sample(g=>{g.font=F.replace('104px','330px');g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgb(255,0,0)';g.fillText('Z',150,160,200)},n);
-pts=A.map((a,i)=>{const r=Math.random()*6.28,q=.25+Math.random()*.9,isZ=B[i][0]>z0&&B[i][0]<z1;return{a,b:B[i],c:Z[i],isZ,ring:!isZ&&Math.random()<.42,big:Math.random()<.09,r1:Math.random(),r2:Math.random(),r3:Math.random(),sx:Math.cos(r)*q,sy:Math.sin(r)*q,o:Math.random()*.35,z:1+Math.random()*1.5}})};
+pts=A.map((a,i)=>{const r=Math.random()*6.28,q=.25+Math.random()*.9,_=0;return{a,b:B[i],c:Z[i],big:Math.random()<.09,r1:Math.random(),r2:Math.random(),r3:Math.random(),sx:Math.cos(r)*q,sy:Math.sin(r)*q,o:Math.random()*.35,z:1+Math.random()*1.5}})};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=pc.clientWidth;H=pc.clientHeight;pc.width=W*d;pc.height=H*d;cx.setTransform(d,0,0,d,0,0)};
 const ez=t=>t*t*(3-2*t);
 
@@ -157,25 +157,31 @@ const hero=()=>{if(!W)return;const p=hp.p,T=still0?0:performance.now()/1000,wide
 for(const b of beats){const i=b.r[0]<0?1:sm(b.r[0],b.r[0]+.022,p),o=b.r[1]>1?0:sm(b.r[1]-.022,b.r[1],p),v=i*(1-o),on=v>.01;b.on=on;if(on!=b.v){b.v=on;b.e.style.visibility=on?'visible':'hidden'}if(on){b.e.style.opacity=v;b.e.style.transform=`translate3d(0,${(1-i)*46-o*46}px,0)`}}
 cx.globalAlpha=1;const g=cx.createRadialGradient(W*(wide?.66:.5),H*.38,0,W*(wide?.66:.5),H*.38,Math.max(W,H)*.78);g.addColorStop(0,shade(p,1));g.addColorStop(1,shade(p,2));cx.fillStyle=g;cx.fillRect(0,0,W,H);
 const left=cl(($('scrub').getBoundingClientRect().bottom/H-.45)/.45);if(!left)return;kick*=.94;
-const fl=sm(.13,.2,p)*(1-sm(.665,.73,p)),zt=cl((p-.885)/.085),s=wide?Math.min(H*.86,W*.56):Math.min(W*.86,H*.5),ox=wide?mix(mix(W*.7,W*.5,sm(.1,.74,p)),W*.63,sm(.885,.95,p)):W/2,oy=H*(wide?mix(.45,.4,sm(.6,.8,p))  :mix(.29,.34,sm(.1,.7,p))),s2=wide?Math.min(W*.8,H*1.15):W*.94,sZ=wide?H*.74:W*.86;
+const fl=sm(.13,.2,p)*(1-sm(.665,.73,p)),zt=cl((p-.868)/.112),s=wide?Math.min(H*.86,W*.56):Math.min(W*.86,H*.5),ox=wide?mix(mix(W*.7,W*.5,sm(.1,.74,p)),W*.63,sm(.87,.91,p)):W/2,oy=H*(wide?mix(.45,.4,sm(.6,.8,p))  :mix(.29,.34,sm(.1,.7,p))),s2=wide?Math.min(W*.8,H*1.15):W*.94,sZ=wide?H*.74:W*.86;
 if(shots.length&&p<.18){const f=shots[Math.round(cl(p/.15)*(shots.length-1))];if(f.naturalWidth){const k=Math.max(W/f.naturalWidth,H/f.naturalHeight),w=f.naturalWidth*k,h=f.naturalHeight*k;cx.globalAlpha=1-sm(.14,.18,p);cx.drawImage(f,(W-w)/2,(H-h)/2,w,h);cx.globalAlpha=1}}
 // the sky the plane crosses: light shafts, painted clouds, ridges at three depths
 if(fl>.01&&fly){const fp=p*9;cx.fillStyle='#fff0da';for(let i=0;i<4;i++){const x=W*(.95-i*.2)+Math.sin(T*.2+i)*20;cx.globalAlpha=fl*.05;cx.beginPath();cx.moveTo(x,-20);cx.lineTo(x+70,-20);cx.lineTo(x-H*.35+190,H);cx.lineTo(x-H*.35-60,H);cx.fill()}
 for(let i=0;i<5;i++){const d=.45+i*.17,cw=(wide?230:130)*d,x=(((i*.37-fp*.34*d)%1+1)%1)*(W+cw*2)-cw;cx.globalAlpha=fl*(.35+d*.4);cx.drawImage(fly.cl,x-cw/2,H*(.08+(i*.31%.34)),cw,cw/2)}
 const warm=sm(.29,.36,p)*(1-sm(.46,.53,p)),rh=H*(wide?.3:.22),rw=rh*6;for(const[d,k,a]of[[.5,.8,.45],[1.15,1.2,.95]]){const w=rw*k,h=rh*k,o=((-fp*d*W*.42)%w+w)%w;for(let x=o-w;x<W;x+=w-2){const y=H-h*fl+4;if(warm<1){cx.globalAlpha=fl*a;cx.drawImage(fly.rg[0],x,y,w,h)}if(warm>0){cx.globalAlpha=fl*a*warm;cx.drawImage(fly.rg[1],x,y,w,h)}}}cx.globalAlpha=1;const q=wide?cx.createLinearGradient(0,0,W*.62,0):cx.createLinearGradient(0,H,0,H*.52);q.addColorStop(0,`rgba(2,14,11,${.72*fl})`);q.addColorStop(wide?.6:.62,`rgba(2,14,11,${.5*fl})`);q.addColorStop(1,'rgba(2,14,11,0)');cx.fillStyle=q;cx.fillRect(0,0,W,H)}
-if(zt>0){const R=sZ*.8,h=cx.createRadialGradient(ox,oy,0,ox,oy,R);h.addColorStop(0,`rgba(1,6,5,${.95*zt})`);h.addColorStop(.52,`rgba(1,6,5,${.8*zt})`);h.addColorStop(.66,`rgba(247,180,142,${.3*zt})`);h.addColorStop(1,'rgba(247,180,142,0)');cx.fillStyle=h;cx.fillRect(0,0,W,H)}
+// the black hole: name winds in, it tightens, then lets go in one burst and is gone. Only the Z stays
+const zm=ez(cl(zt/.36)),zg=ez(cl((zt-.34)/.18)),zb=ez(cl((zt-.53)/.13)),hr=sZ*.15*(1+.12*Math.sin(T*2.2)*(1-zb))*(1-.25*zg),hv=ez(cl((zt-.08)/.24))*Math.pow(1-zb,4);
+if(hv>0){const R=sZ*(.78-.2*zg),h=cx.createRadialGradient(ox,oy,hr*.9,ox,oy,R);h.addColorStop(0,`rgba(255,214,170,${.75*hv})`);h.addColorStop(.12,`rgba(247,160,110,${.42*hv})`);h.addColorStop(.45,`rgba(190,96,58,${.16*hv})`);h.addColorStop(1,'rgba(190,96,58,0)');cx.save();cx.translate(ox,oy);cx.rotate(-.3);cx.scale(1,.55);cx.translate(-ox,-oy);cx.fillStyle=h;cx.fillRect(ox-R,oy-R,R*2,R*2);cx.restore()}
+if(zb>0&&zb<1){const R=sZ*.12+zb*Math.max(W,H)*.75;cx.strokeStyle='#ffe3c6';for(const[d,w,a]of[[1,9,.5],[.86,3,.35],[.7,1.5,.22]]){cx.globalAlpha=(1-zb)*a;cx.lineWidth=w*(1-zb)+.5;cx.beginPath();cx.arc(ox,oy,R*d,0,7);cx.stroke()}cx.globalAlpha=1;const h=cx.createRadialGradient(ox,oy,0,ox,oy,R*.8);h.addColorStop(0,`rgba(255,236,208,${.55*(1-zb)*Math.min(1,zb*5)})`);h.addColorStop(1,'rgba(255,210,170,0)');cx.fillStyle=h;cx.fillRect(0,0,W,H)}
 const col=['#2c9168','#f0a27e','#fff0e1'],br=still0?0:1,sw=(T*.32%2.6)-1.1,B=[[],[],[]],z=wide?1.45:1.1;
 const keep=[];if(p>.05)for(const b of beats)if(b.on)for(const e of b.k){const r=e.getBoundingClientRect();if(r.width)keep.push([r.left-14,r.top-8,r.right+14,r.bottom+10])}
-const cr=Math.cos(-.32),sr=Math.sin(-.32);
+const cr=Math.cos(-.3),sr=Math.sin(-.3);
 for(const q of pts){const v=q.a[2],u=ez(cl((p-.045-q.o*.12)/.11)),w=ez(cl((p-.8-q.o*.08)/.05)),I=1-ez(cl((intro-q.o)/.65));if(shots.length&&p<.14)break;
 let c=v<100?0:v<200?1:2,x=ox+mix(q.a[0]*s,q.sx*W*.7,u)+I*q.sx*W*.75,y=oy+mix(q.a[1]*s,q.sy*H*.6,u)+I*q.sy*H*.7,k=1.2+u*16,rot=0,sz=q.z*z;
 if(fl>0){const d=.35+q.r3*1.1,X=((q.r1-p*7*d-T*.035*d)%1+1)%1;x=mix(x,(X*1.2-.1)*W,fl);y=mix(y,q.r2*H*.92+Math.sin(X*9+q.r1*20)*20,fl);if(q.big){sz*=1+fl*(wide?6.5:4.6)*d;rot=(q.r1*6+T*(1+d)+p*40)*fl+.001}}
 if(kick>.01){x+=q.sx*kick*150;y+=q.sy*kick*150}
-if(w>0){if(w>.5)c=2;let nx=q.b[0]*s2,ny=q.b[1]*s2;if(zt>0){const tx=q.c[0]*sZ,ty=q.c[1]*sZ;if(q.isZ){const e=ez(zt);nx=mix(nx,tx,e);ny=mix(ny,ty,e)}else{const f=ez(cl(zt/.62)),a=Math.atan2(ny,nx)+f*f*8+T*f*.4,r=Math.hypot(nx,ny)*(1-f);if(q.ring){const m=ez(cl((zt-.25)/.6)),an=q.r2*6.283+T*(1.5-q.r1*.8),R=sZ*(.52+q.r1*q.r1*.26),ex=Math.cos(an)*R,ey=Math.sin(an)*R*.3;nx=mix(Math.cos(a)*r,ex*cr-ey*sr,m);ny=mix(Math.sin(a)*r,ex*sr+ey*cr,m);c=q.r3<.6?1:q.r3<.85?2:0}else{const m=ez(cl((zt-.58)/.42));nx=mix(Math.cos(a)*r,tx,m);ny=mix(Math.sin(a)*r,ty,m)}}}
+if(w>0){if(w>.5)c=2;let nx=q.b[0]*s2,ny=q.b[1]*s2;if(zt>0){const g=Math.sqrt(q.r1),R=sZ*(.19+.44*g)*(1-.52*zg),an=q.r2*6.283+(zt*15+T*1.3)*Math.pow(.19/(.19+.44*g),.8)*(1+zg*.7),ca=Math.cos(an),sa=Math.sin(an),ex=ca*R,ey=sa*R*.44,wa=Math.atan2(ny,nx)+zm*zm*5,wr=Math.hypot(nx,ny);
+nx=mix(Math.cos(wa)*wr,ex*cr-ey*sr,zm);ny=mix(Math.sin(wa)*wr,ex*sr+ey*cr,zm);if(zm>.6&&zb<.05&&sa<0&&nx*nx+ny*ny<hr*hr*1.1)continue;if(zm>.5&&zb<.5)c=g<.45?2:q.r3<.7?1:0;
+if(zb>0){const far=Math.max(W,H)*(.22+.42*q.r3);nx=mix(nx,ca*far,zb);ny=mix(ny,sa*far*.8,zb);const f=ez(cl((zt-.63-q.o*.3)/.27));if(f>.4)c=2;nx=mix(nx,q.c[0]*sZ,f);ny=mix(ny,q.c[1]*sZ,f)}}
 x=mix(x,ox+nx,w);y=mix(y,oy+ny,w);k=mix(k,1.1,w)}
-if(br){x+=Math.sin(T*.9+q.o*40+y*.012)*k;y+=Math.cos(T*.8+q.sx*9+x*.01)*k;if(!q.ring||zt<.2){const d=(x-ox)/s2+(y-oy)/s2-sw+.2;if(d>0&&d<.16)c=c==2?1:2}}
+if(br){x+=Math.sin(T*.9+q.o*40+y*.012)*k;y+=Math.cos(T*.8+q.sx*9+x*.01)*k;if(zt<.1||zt>.95){const d=(x-ox)/s2+(y-oy)/s2-sw+.2;if(d>0&&d<.16)c=c==2?1:2}}
 if(mx>-1e3){const a=x-mx,b=y-my,d=a*a+b*b,R=wide?120:80;if(d<R*R&&d>1){const e=Math.sqrt(d),f=(1-e/R)*46;x+=a/e*f;y+=b/e*f}}
 if(w<.5&&keep.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]))continue;B[c].push(x,y,sz,rot)}
+if(hv>0){cx.globalAlpha=hv;cx.fillStyle='#010504';cx.beginPath();cx.arc(ox,oy,hr,0,7);cx.fill();cx.strokeStyle='#ffe9cf';cx.lineWidth=2.2;cx.beginPath();cx.arc(ox,oy,hr*1.05,0,7);cx.stroke()}
 cx.globalAlpha=left;for(let c=0;c<3;c++){cx.fillStyle=col[c];cx.beginPath();const b=B[c];for(let i=0;i<b.length;i+=4){const x=b[i],y=b[i+1],h=b[i+2],r=b[i+3];if(!r)cx.rect(x,y,h,h);else{const a=Math.cos(r)*h,d=Math.sin(r)*h,f=Math.cos(r*1.7)*.8;cx.moveTo(x-a,y-d);cx.lineTo(x+d*f,y-a*f);cx.lineTo(x+a,y+d);cx.lineTo(x-d*f,y+a*f);cx.closePath()}}cx.fill()}
 // the plane: seven painted folds that find each other, fly, then come apart again
 if(fly&&p>.13&&p<.76){const fp=(p-.2)/.48,px=W*(wide?.75+.035*Math.sin(fp*8):.52+.05*Math.sin(fp*8)),py=H*((wide?.4:.29)+.05*Math.sin(fp*13+1)),ps=(wide?Math.min(1.45,W/1080):W/430*.86),bank=-.05+.13*Math.cos(fp*13+1)+Math.sin(T*.9)*.025,tr=sm(.21,.25,p)*(1-sm(.655,.68,p));
@@ -194,7 +200,7 @@ addEventListener('resize',()=>{size();setup();place();hero();story()});
 let heroOn=false,heroRaf=0;const beat=()=>{heroRaf=0;if(!heroOn||document.hidden)return;hero();if(!still0)heroRaf=requestAnimationFrame(beat)};const wake=()=>{if(!heroRaf)heroRaf=requestAnimationFrame(beat)};
 new IntersectionObserver(e=>{heroOn=e.at(-1).isIntersecting;wake()}).observe($('scrub'));document.addEventListener('visibilitychange',wake);if(still0)addEventListener('scroll',wake,{passive:true});
 let stOn=false,stRaf=0;const stBeat=()=>{stRaf=0;if(!stOn||document.hidden)return;story();if(!still0)stRaf=requestAnimationFrame(stBeat)},stWake=()=>{if(!stRaf)stRaf=requestAnimationFrame(stBeat)};
-setTimeout(theatre,60);new IntersectionObserver(e=>{stOn=e.at(-1).isIntersecting;stWake()}).observe($('world'));document.addEventListener('visibilitychange',stWake);if(still0)addEventListener('scroll',stWake,{passive:true});
+let woke=false;const open1=()=>{if(woke)return;woke=true;setTimeout(theatre,0)};for(const k of['scroll','pointerdown','pointermove','touchstart','keydown','wheel'])addEventListener(k,open1,{passive:true,once:true});if(location.hash)open1();new IntersectionObserver(e=>{stOn=e.at(-1).isIntersecting;stWake()}).observe($('world'));document.addEventListener('visibilitychange',stWake);if(still0)addEventListener('scroll',stWake,{passive:true});
 pc.addEventListener('pointermove',e=>{const b=pc.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top});for(const k of['pointerleave','pointercancel'])pc.addEventListener(k,()=>mx=-1e4);
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)),{rootMargin:'60px'}),watch=()=>document.querySelectorAll('.art').forEach(e=>seen.observe(e));watch();
 if(gs&&!still0){intro=0;gsap.to({v:0},{v:1,duration:2.6,ease:'power2.out',onUpdate(){intro=this.targets()[0].v}});
