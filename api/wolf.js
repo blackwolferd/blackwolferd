@@ -4,6 +4,10 @@ const RULES = "You are WOLF, the wolf assistant on Syed Azeem Sadiq's portfolio 
 const MAX_BODY = 12000, PER_MINUTE = 10, PER_DAY = 120, ALL_PER_DAY = 1500;
 // In-memory limits are a second net behind the Vercel firewall rule. They reset when the server sleeps.
 const seen = new Map(); let all = { day: 0, n: 0 }, live = 0;
+// If the model fails three times in a row, stop asking it for a minute: visitors get the page's own replies at once.
+const breaker = { fails: 0, until: 0 };
+// One line per request, never what the visitor wrote or who they are.
+const log = (status, ms, note) => console.log(JSON.stringify({ at: 'wolf', status, ms, note }));
 
 const allowed = (ip, now) => {
   const day = Math.floor(now / 864e5);
@@ -38,6 +42,8 @@ module.exports = async (req, res) => {
     .map(m => ({ role: m.role, content: m.content.slice(0, 800) }));
   if (!chat.length || chat[chat.length - 1].role !== 'user') return say(400, 'Bad request');
   if (live >= 20) return say(503, 'WOLF is busy');
+  if (Date.now() < breaker.until) return say(503, 'WOLF is resting');
+  const t0 = Date.now(), failed = (code, note, why) => { if (++breaker.fails >= 3) { breaker.until = Date.now() + 60000; breaker.fails = 0; } log(code, Date.now() - t0, why); return say(code, note); };
 
   live++;
   try {
@@ -53,7 +59,8 @@ module.exports = async (req, res) => {
     });
     const data = await r.json();
     const text = data.choices?.[0]?.message?.content?.trim();
-    if (!r.ok || !text) return say(502, 'No answer');
+    if (!r.ok || !text) return failed(502, 'No answer', 'model ' + r.status);
+    breaker.fails = 0; log(200, Date.now() - t0, 'ok');
     res.status(200).json({ text: text.slice(0, 1500) });
-  } catch { say(504, 'Took too long'); } finally { live--; }
+  } catch (e) { failed(504, 'Took too long', e.name); } finally { live--; }
 };

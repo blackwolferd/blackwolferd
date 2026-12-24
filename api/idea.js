@@ -35,6 +35,7 @@ module.exports = async (req, res) => {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(10000),
       body: JSON.stringify({ chat_id: chat, text, link_preview_options: { is_disabled: true } })
     });
+    console.log(JSON.stringify({ at: 'idea', status: r.status }));
     return r.ok ? say(200, { ok: true }) : say(502, { error: 'Not sent' });
   } catch { return say(504, { error: 'Not sent' }); }
 };
