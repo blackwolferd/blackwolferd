@@ -51,6 +51,9 @@
     "api/wolf.js": {
       "maxDuration": 25,
       "memory": 1024
+    },
+    "api/idea.js": {
+      "maxDuration": 12
     }
   }
 }
