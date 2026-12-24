@@ -14,7 +14,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}h1,h2,h3{font-family:"Big Shoulders Displa
 :focus-visible{outline:3px solid #f7b48e;outline-offset:3px}
 #tabs{position:fixed;z-index:50;bottom:12px;left:50%;translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:16px;background:#03120e;box-shadow:0 8px 28px #0006;width:min(500px,calc(100vw - 20px))}
 #tabs a{flex:1;display:grid;place-items:center;min-height:46px;border-radius:12px;color:#fff;text-decoration:none;font:600 15px Figtree,sans-serif}
-#tabs a[aria-current]{background:#fff;color:#03120e}#tabs a:last-child{background:#f7b48e;color:#03120e}
+#tabs a[aria-current]{background:#fff;color:#03120e}
 .links{display:flex;flex-wrap:wrap;gap:10px}.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--lb);color:var(--lc);font-weight:600;text-decoration:none}
 footer{padding-block:64px 120px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -23,9 +23,11 @@ footer{padding-block:64px 120px}
 <main id="v-hero">
 <style>
 #v-hero{background:#0a3529}#v-hero h1,#v-hero h2{font:800 clamp(56px,13vw,170px)/.86 "Big Shoulders Display",Impact,sans-serif}
-.scrub{position:relative;height:400vh}.scrub canvas{position:sticky;top:0;display:block;width:100%;height:100vh}
+.scrub{position:relative;height:300vh}.scrub canvas{position:sticky;top:0;display:block;width:100%;height:100vh}
 .scrub section{position:absolute;left:0;right:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-bottom:96px;pointer-events:none}
-.scrub p{max-width:34ch}.scrub .mid{align-items:flex-end;text-align:right}
+.scrub p{max-width:34ch}#v-hero section>*{align-self:flex-start}#v-hero .mid p{font-size:clamp(28px,3.4vw,40px);line-height:1.2;max-width:24ch;color:#ffeedd}
+.scrub section a{pointer-events:auto;color:#f7b48e;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;padding-block:10px}
+@media(min-width:900px){.scrub section{justify-content:center;padding-bottom:40px}.scrub section:last-of-type{justify-content:flex-end;padding-bottom:110px}#v-hero h1{font-size:clamp(90px,10vw,150px)}}
 #v-hero h2{font-size:clamp(46px,8vw,104px)}
 .about{background:#ffeedd;color:#06231c;padding-block:clamp(56px,8vw,104px)}.about>p{font-size:clamp(20px,2.6vw,28px);line-height:1.4;max-width:36ch;margin:20px 0 40px;text-wrap:pretty}
 .about dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 44px}.about dl div{border-top:2px solid #06231c;padding:16px 0 26px}.about dt{font:800 28px/1.1 "Big Shoulders Display",Impact,sans-serif}.about dd{margin:4px 0 0}
@@ -33,8 +35,8 @@ footer{padding-block:64px 120px}
 <div class="scrub" id="scrub">
 <canvas id="pc" role="img" aria-label="A wolf head made of particles that breaks apart as you scroll and reforms as the name Azeem"></canvas>
 <section class="pad" style="top:0"><h1>Syed Azeem<br>Sadiq</h1><p>I build AI assistants and automation. CSE (AI &amp; ML) student in Hyderabad.</p></section>
-<section class="pad mid" style="top:150vh"><h2>Ideas in<br>pieces</h2><p>Voice, maps, sensors, messages. I take loose parts and make one working product.</p></section>
-<section class="pad" style="top:300vh"><h2>Then it<br>clicks</h2><p>Six projects so far. Come and see them.</p></section>
+<section class="pad mid" style="top:100vh"><h2>Ideas in<br>pieces</h2><p>Voice, maps, sensors, messages. I take loose parts and make one working product.</p></section>
+<section class="pad" style="top:200vh"><h2>Then it<br>clicks</h2><p>Six projects so far. <a href="#work" id="see">Come and see them</a></p></section>
 </div>
 <div class="about pad" id="about"><h2 class="big">Code, and<br>stories</h2>
 <p>I’m Azeem, a B.E. student in CSE (AI &amp; ML). I plan first, then build: assistants that talk, tools that save time, apps for real problems.</p>
@@ -133,7 +135,7 @@ body{background:#061f18}
 #log .w{background:#0f4031;color:#ffeedd}#log .u{background:#f7b48e;color:#06231c}#sug button{color:#ffeedd;border-color:#2c9168}
 #ask input{background:#0a2c22;color:#ffeedd;border-color:#2c9168}#ask input::placeholder{color:#a9cbbd}#ask button{color:#06231c}
 #card,#hud>div:first-child,#go button{background:#06231c;color:#ffeedd}#go button.done{background:#f7b48e;color:#06231c}#shut{background:#f7b48e;color:#06231c}
-#tabs a{transition:background .3s,color .3s}#tabs a[aria-current]{color:#06231c;background:#ffeedd}#tabs a:last-child{color:#06231c}
+#tabs a{transition:background .3s,color .3s}#tabs a[aria-current]{color:#06231c;background:#ffeedd}
 .btn,.links a,#sug button,#flt button,#ask button{transition:transform .2s}.btn:active,.links a:active,#sug button:active,#flt button:active,#ask button:active{transform:scale(.95)}
 .ln{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.22em}.ln>span{display:block}
 /* artwork moves only while it is on screen (.live) */
@@ -183,17 +185,18 @@ const B=sample(g=>{g.font='800 104px "Big Shoulders Display",Impact,sans-serif';
 pts=A.map((a,i)=>{const r=Math.random()*6.28,q=.25+Math.random()*.9;return{a,b:B[i],sx:Math.cos(r)*q,sy:Math.sin(r)*q,o:Math.random()*.35,z:1+Math.random()*1.5}})};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=pc.clientWidth;H=pc.clientHeight;pc.width=W*d;pc.height=H*d;cx.setTransform(d,0,0,d,0,0)};
 const ez=t=>t*t*(3-2*t);
-const hero=()=>{if(!W)return;const p=hp.p;cx.clearRect(0,0,W,H);
+const hero=()=>{if(!W)return;const p=hp.p;cx.clearRect(0,0,W,H);cx.globalAlpha=1;const left=cl(($('scrub').getBoundingClientRect().bottom/H-.45)/.45);if(!left)return;
 if(shots.length){const f=shots[Math.round(cl(p/.5)*(shots.length-1))],a=1-cl((p-.45)/.1);if(a>0&&f.naturalWidth){const k=Math.max(W/f.naturalWidth,H/f.naturalHeight),w=f.naturalWidth*k,h=f.naturalHeight*k;cx.globalAlpha=a;cx.drawImage(f,(W-w)/2,(H-h)/2,w,h);cx.globalAlpha=1}if(p<.45)return}
 const wide=W>800,s=wide?Math.min(H*.86,W*.56):Math.min(W*.96,H*.56),ox=wide?mix(W*.7,W*.5,p):W/2,oy=wide?H*.45:H*.33,s2=wide?Math.min(W*.8,H*1.15):W*.94;
 const col=['#2c9168','#f0a27e','#fff0e1'],T=performance.now()/1000,br=still0?0:1,sw=(T*.32%2.6)-1.1,B=[[],[],[]],z=wide?1.45:1.05;
+const keep=p>.05&&br?[...document.querySelectorAll('#scrub section>*')].map(e=>e.getBoundingClientRect()).filter(b=>b.bottom>0&&b.top<H).map(b=>[b.left-14,b.top-8,Math.min(b.right,b.left+(wide?W*.42:W))+14,b.bottom+10]):[];
 for(const q of pts){const v=q.a[2],u=ez(cl((p-.02-q.o*.3)/.34)),w=ez(cl((p-.55-q.o*.3)/.3)),I=1-ez(cl((intro-q.o)/(1-.35)));
 let c=v<100?0:v<200?1:2;if(w>.5)c=2;
 let x=mix(mix(q.a[0]*s,q.sx*W*.7,u),q.b[0]*s2,w)+I*q.sx*W*.75,y=mix(mix(q.a[1]*s,q.sy*H*.6,u),q.b[1]*s2,w)+I*q.sy*H*.7;
 if(br){const k=1.2+u*(1-w)*16;x+=Math.sin(T*.9+q.o*40+y*.012)*k;y+=Math.cos(T*.8+q.sx*9+x*.01)*k;const d=x/s2+y/s2-sw+.2;if(d>0&&d<.16)c=c==2?1:2}
 x+=ox;y+=oy;if(mx>-1e3){const a=x-mx,b=y-my,d=a*a+b*b,R=wide?120:80;if(d<R*R&&d>1){const e=Math.sqrt(d),f=(1-e/R)*46;x+=a/e*f;y+=b/e*f}}
-B[c].push(x,y,q.z*z)}
-for(let c=0;c<3;c++){cx.fillStyle=col[c];cx.beginPath();const b=B[c];for(let i=0;i<b.length;i+=3)cx.rect(b[i],b[i+1],b[i+2],b[i+2]);cx.fill()}};
+if(w<.5&&keep.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]))continue;B[c].push(x,y,q.z*z)}
+cx.globalAlpha=left;for(let c=0;c<3;c++){cx.fillStyle=col[c];cx.beginPath();const b=B[c];for(let i=0;i<b.length;i+=3)cx.rect(b[i],b[i+1],b[i+2],b[i+2]);cx.fill()}};
 
 // story: a paper theatre. Every piece is painted once onto a canvas, facet by facet, then folded with CSS 3D as you scroll.
 const C=[['It starts with a blank sheet','I plan on paper before I write any code. Scroll, and it starts to fold.'],
@@ -313,6 +316,7 @@ gsap.from('#ql article',{y:60,rotation:2,opacity:0,duration:.8,ease:'power3.out'
 }
 const secs={home:'scrub',story:'v-story',work:'v-quick',wolf:'wolf'};let cur='';
 const go=h=>{if(h=='game')return openGame();const e=$(secs[h]);if(e)e.scrollIntoView({behavior:still0?'auto':'smooth'})};
+$('see').onclick=e=>{e.preventDefault();go('work')};
 $('tabs').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.hash.slice(1))}};
 const spy=()=>{let c='home';for(const k in secs)if($(secs[k]).getBoundingClientRect().top<innerHeight*.5)c=k;for(const a of $('tabs').children)a.toggleAttribute('aria-current',a.hash=='#'+c)};addEventListener('scroll',spy,{passive:true});
 function openGame(){$('v-game').hidden=false;document.body.style.overflow='hidden';cur='game';startGame();$('shut').focus()}
