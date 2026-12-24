@@ -38,7 +38,7 @@
       ]
     },
     {
-      "source": "/(vendor|fonts)/(.*)",
+      "source": "/(vendor|fonts|art)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
